@@ -11,13 +11,15 @@
 // While a fallen trooper is being secured, a world-text label on the body counts down the seconds left ("Securing 7s").
 // It is one of the game's own text effects (RenderFX of type text, drawn by GameRenderer::RenderSceneTexts), created,
 // updated and ended from the GUI hook (the render side), never from the win check.
+// With Charlie Mike installed, its objective (hostages escorted, HVT or VIP extracted) must also be met before the
+// mission is held: asked through Charlie Mike's dk2ml interface, so it works whichever mod's hook runs first.
 #include <windows.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 #include "dk2ml/dk2ml.h"
 
-DK2ML_PLUGIN_MANIFEST(1, "No Man Left Behind", "1.0.0", "patman124", "", 114);
+DK2ML_PLUGIN_MANIFEST(1, "No Man Left Behind", "1.1.0", "patman124", "", 114);
 
 #define SECURE_RADIUS 2.0f      // metres
 #define SECURE_MS     10000     // mission time a standing trooper must stay with the fallen one
@@ -170,6 +172,20 @@ static int update(int dt, int *securedNow) {
     return left;
 }
 
+// Charlie Mike's published interface (see its source). Missing = Charlie Mike not installed or switched off.
+typedef struct CharlieMike_Objective {
+    uint32_t structSize;
+    int (*ObjectiveMet)(void);
+} CharlieMike_Objective;
+
+// 0 while Charlie Mike is installed and its objective isn't met yet: then the game's win isn't a real win, Charlie
+// Mike holds the mission itself, and we wait.
+static int charlie_mike_done(void) {
+    const CharlieMike_Objective *cm = g_api->GetInterface("patman124.CharlieMike.Objective", 1, NULL);
+    if (!cm || cm->structSize < sizeof *cm || !cm->ObjectiveMet) return 1;
+    return cm->ObjectiveMet();
+}
+
 static void EvaluatePost(DK2ML_Regs *regs, void *user) {
     (void)user;
     BYTE *gs = *g_gameServer;
@@ -195,6 +211,7 @@ static void EvaluatePost(DK2ML_Regs *regs, void *user) {
         return;
     }
     if (!g_retrieval) {
+        if (!charlie_mike_done()) return;   // not done yet by Charlie Mike's rules
         g_retrieval = 1;
         g_api->Log("objectives done, %d trooper(s) down: secure them before the mission can end", left);
         for (int i = 0; i < g_nfallen; i++) if (!g_fallen[i].secured) { man_down_call(g_fallen[i].x, g_fallen[i].z); break; }

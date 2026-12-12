@@ -38,7 +38,7 @@ WINEDLLOVERRIDES="dbghelp=n,b" %command%
 
 ## Works with
 
-- **Charlie Mike - Package Not Secured:** both mods can be used together. Charlie Mike decides when the objectives are done; this mod then holds the mission until the fallen are secured.
+- **[Charlie Mike - Package Not Secured](https://github.com/patman124/Door-Kickers-2-Charlie-Mike-Package-Not-Secured):** both mods can be used together, in any load order. In Hostage Rescue, Abduction and VIP missions this mod first waits for Charlie Mike's objective (hostages escorted, HVT or VIP extracted), then holds the mission until the fallen are secured. It asks Charlie Mike through its modloader interface; without Charlie Mike it works on its own.
 - **Blue Vector:** medkit revives are detected.
 
 ## Game updates
@@ -57,6 +57,24 @@ The game decides whether a mission is won or lost in `Scenario_Server::Evaluate`
 - **Objective text:** the plugin points the mission type's objective-text entry at its own text while the mission is held, and puts the original back afterwards.
 - **Panel pop:** a hook on `GameGUI::UpdateScenarioBriefing` makes the panel act as if the mouse were over its info button.
 - **Countdown:** one of the game's own world-text effects (a `RenderFX` of type text).
+
+## Building from source
+
+With [Zig](https://ziglang.org/) (also available through `pip install ziglang`):
+
+```
+zig cc -target x86_64-windows-gnu -shared -O2 -s -o no_man_left_behind.dll no_man_left_behind_plugin.c
+```
+
+or with MinGW-w64:
+
+```
+x86_64-w64-mingw32-gcc -shared -O2 -s -o no_man_left_behind.dll no_man_left_behind_plugin.c
+```
+
+Put the DLL in a `native` folder inside the mod folder (`<mod>\native\no_man_left_behind.dll`), or in the game's `mods_native` folder.
+
+`dk2ml/dk2ml.h` is the modloader's plugin API header, copied unchanged from the modloader (MIT, see `dk2ml/LICENSE`).
 
 ## License
 
