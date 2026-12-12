@@ -1,7 +1,6 @@
 # Door Kickers 2: No Man Left Behind (Modloader version)
 
-> This branch is the version for the [Door Kickers 2 Modloader](https://github.com/gabrweu/doorkickers-modloader) (dk2ml).
-> For the standalone version, which needs no modloader, see the [`main` branch](../../tree/main).
+> This mod is a plugin for the [Door Kickers 2 Modloader](https://github.com/gabrweu/doorkickers-modloader) (dk2ml). There is no standalone version.
 
 In stock Door Kickers 2, a mission ends the moment its objectives are done, even with troopers lying KIA or incapacitated on the floor.
 
@@ -19,13 +18,6 @@ With this mod, you don't leave anyone behind. When the objectives are done but a
 KIA and incapacitated troopers both count. The secure countdown only runs while the game is unpaused.
 
 How you lose is unchanged. Missions where nobody goes down play exactly as before. The new objective and countdown text is in English in every game language.
-
-## Which version should I use?
-
-- **Modloader version (this branch):** install the Door Kickers 2 Modloader once, then subscribe to the mod on the Steam Workshop. No files to copy for the mod itself.
-- **Standalone version ([`main`](../../tree/main)):** a single DLL you copy into the game folder. No modloader needed.
-
-Don't install both, or every rule would be applied twice. With the modloader installed, use this version.
 
 ## Install
 
