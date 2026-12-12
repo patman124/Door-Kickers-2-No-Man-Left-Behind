@@ -13,7 +13,7 @@ With this mod, you don't leave anyone behind. When the objectives are done but a
   - Retrieve fallen comrades (0/2)
 - To secure a fallen trooper, keep any standing trooper within 2 m of them for 10 seconds. A "Securing 10s" countdown appears on the body. If everyone steps away, the countdown resets.
 - Each secured trooper updates the count. Once the last one is secured, the mission ends as normal.
-- A trooper revived with a medkit (for example from the Blue Vector mod) is back on their feet and no longer needs securing.
+- If you play with a mod that can revive incapacitated troopers, such as the medkit in the Blue Vector mod, a revived trooper is back on their feet and no longer needs securing.
 
 KIA and incapacitated troopers both count. The secure countdown only runs while the game is unpaused.
 
@@ -39,7 +39,7 @@ WINEDLLOVERRIDES="dbghelp=n,b" %command%
 ## Works with
 
 - **[Charlie Mike - Package Not Secured](https://github.com/patman124/Door-Kickers-2-Charlie-Mike-Package-Not-Secured):** both mods can be used together, in any load order. In Hostage Rescue, Abduction and VIP missions this mod first waits for Charlie Mike's objective (hostages escorted, HVT or VIP extracted), then holds the mission until the fallen are secured. It asks Charlie Mike through its modloader interface; without Charlie Mike it works on its own.
-- **Blue Vector:** medkit revives are detected.
+- **Blue Vector (separate mod):** revives with its medkit are detected.
 
 ## Game updates
 
